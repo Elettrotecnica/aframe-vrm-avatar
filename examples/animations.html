@@ -1,0 +1,81 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Model Animations</title>
+    <meta name="description" content="Showcase animations." />
+    <script src="/importmap.js"></script>
+    <script type="module" src="/vrm-model.js"></script>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="text-overlay">
+      <p>Showcase animations on a VRM model.</p>
+      <p>Animations can be loaded from .vrma files and reused on multiple models.</p>
+      <p>The animation component can be used to further customize the behavior, for instance, by selectively deactivating specific bones.</p>
+    </div>
+    <a class="code-link"
+       target="_blank"
+       href="https://github.com/Elettrotecnica/aframe-vrm/blob/main/examples/animations.html">
+      view code
+    </a>
+    <a-scene
+      background="color: #ECECEC"
+      vrm-animation__run="name: Run; src: #run;"
+      vrm-animation__walk="name: Walk; src: #walk;"
+      vrm-animation__walk_noarms="name: WalkNoArms; src: #walk; excludeBones: hips, spine; excludeChildrenOfBones: spine;"
+      >
+      <a-assets>
+	<a-asset-item
+	  id="run"
+	  response-type="arraybuffer"
+	  src="/models/Run.vrma">
+	</a-asset-item>
+	<a-asset-item
+	  id="walk"
+	  response-type="arraybuffer"
+	  src="/models/Walk.vrma">
+	</a-asset-item>
+	<a-asset-item
+	  id="avatar1"
+	  response-type="arraybuffer"
+	  src="/models/VRM1_Constraint_Twist_Sample.vrm"
+	  >
+	</a-asset-item>
+	<a-asset-item
+	  id="avatar2"
+	  response-type="arraybuffer"
+	  src="/models/Seed-san.vrm">
+	</a-asset-item>
+      </a-assets>
+
+      <a-entity
+	id="avatar_1"
+        vrm-model="src: #avatar1; animations: WalkNoArms;"
+        position="1 0 -2"
+        ></a-entity>
+
+      <a-entity
+	id="avatar_2"
+        vrm-model="src: #avatar2; animations: Walk;"
+        position="-1 0 -2"
+        ></a-entity>
+
+      <a-entity
+	id="avatar_3"
+        vrm-model="src: #avatar2; animations: Run;"
+        position="0 0 -2"
+        ></a-entity>
+      
+      <a-plane
+        position="0 0 0"
+        rotation="-90 0 0"
+        width="8"
+        height="8"
+        color="#7BC8A4"
+        ></a-plane>
+
+      <a-camera></a-camera>
+    </a-scene>
+  </body>
+</html>

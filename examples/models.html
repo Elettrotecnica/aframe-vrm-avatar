@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>VRM Models</title>
+    <meta name="description" content="Load two VRM models and showcase some of their features." />
+    <script src="/importmap.js"></script>
+    <script type="module" src="/vrm-model.js"></script>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="text-overlay">
+      <p>Load two VRM models and showcase some of their features.</p>
+      <p>The female model has a surprised expression and looks at the small dot on the scene.</p>
+      <p>The male model is 2m tall, has a slightly happy expression and looks at the player.</p>
+    </div>
+    <a class="code-link"
+       target="_blank"
+       href="https://github.com/Elettrotecnica/aframe-vrm/blob/main/examples/models.html">
+      view code
+    </a>
+    <a-scene
+      background="color: #ECECEC"
+      >
+      <a-assets>
+	<a-asset-item
+	  id="avatar1"
+	  response-type="arraybuffer"
+	  src="/models/VRM1_Constraint_Twist_Sample.vrm">
+	</a-asset-item>
+	<a-asset-item
+	  id="avatar2"
+	  response-type="arraybuffer"
+	  src="/models/Seed-san.vrm">
+	</a-asset-item>
+      </a-assets>
+
+      <a-entity
+	id="avatar_1"
+        vrm-model="src: #avatar1; expressions: surprised, 1; lookAt: #target"
+        position="1 0 -2"
+        ></a-entity>
+
+      <a-entity
+	id="avatar_2"
+        vrm-model="src: #avatar2; height: 2; expressions: happy, 0.5;"
+        position="-1 0 -2"
+        ></a-entity>
+      
+      <a-sphere
+	id="target"
+	color="blue"
+        position="1.1 1.4 -1.8"
+	radius="0.01"
+        ></a-sphere>
+
+      <a-plane
+        position="0 0 0"
+        rotation="-90 0 0"
+        width="8"
+        height="8"
+        color="#7BC8A4"
+        ></a-plane>
+
+      <a-camera></a-camera>
+    </a-scene>
+  </body>
+</html>

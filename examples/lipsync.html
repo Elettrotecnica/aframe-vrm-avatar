@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>VRM Lipsync</title>
+    <meta name="description" content="Lipsync your microphone to a VRM model." />
+    <script src="/importmap.js"></script>
+    <script type="module">
+      window.AFRAME_ASYNC = true;
+      await import('/vrm-lipsync.js');
+      window.AFRAME.emitReady();
+    </script>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="text-overlay">
+      <p>Click on the page and give access to your microphone. The model will lipsync what you say.</p>
+    </div>
+    <a class="code-link"
+       target="_blank"
+       href="https://github.com/Elettrotecnica/aframe-vrm/blob/main/examples/lipsync.html">
+      view code
+    </a>
+    <a-scene
+      background="color: #ECECEC"
+      >
+      <a-assets>
+	<a-asset-item
+	  id="avatar1"
+	  response-type="arraybuffer"
+	  src="/models/VRM1_Constraint_Twist_Sample.vrm">
+	</a-asset-item>
+      </a-assets>
+
+      <a-entity
+	id="avatar_1"
+        vrm-model="src: #avatar1;"
+	vrm-lipsync="microphone: true;"
+        position="0 0 -1"
+        ></a-entity>
+
+      <a-plane
+        position="0 0 0"
+        rotation="-90 0 0"
+        width="8"
+        height="8"
+        color="#7BC8A4"
+        ></a-plane>
+
+      <a-camera></a-camera>
+    </a-scene>
+  </body>
+</html>

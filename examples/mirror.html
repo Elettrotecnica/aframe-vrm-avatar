@@ -1,0 +1,95 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Mirror VRM Avatar</title>
+    <meta name="description" content="Demonstrate a VRM avatar for the player mirrored by another one on the scene." />
+    <script src="/importmap.js"></script>
+    <script type="module">
+      window.AFRAME_ASYNC = true;
+      await import('/vrm-avatar.js');
+      window.AFRAME.emitReady();
+    </script>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="text-overlay">
+      <p>Demonstrate a VRM avatar for the player mirrored by another one on the scene.</p>
+    </div>
+    <a class="code-link"
+       target="_blank"
+       href="https://github.com/Elettrotecnica/aframe-vrm/blob/main/examples/mirror.html">
+      view code
+    </a>
+    <a-scene
+      background="color: #ECECEC"
+      >
+      <a-assets>
+	<a-asset-item
+	  id="avatar"
+	  response-type="arraybuffer"
+	  src="/models/Seed-san.vrm">
+	</a-asset-item>
+      </a-assets>
+
+      <a-plane
+        position="0 0 0"
+        rotation="-90 0 0"
+        width="8"
+        height="8"
+        color="#7BC8A4"
+        ></a-plane>
+
+      <a-entity
+	id="remote-rig"
+	position="0 0 -2"
+	rotation="0 180 0"
+	>
+	<a-entity
+	  id="their-avatar"
+	  vrm-avatar="height: 1.72; src: #avatar; head: #their-head; leftHand: #their-lefthand; rightHand: #their-righthand"
+	  >
+	  <a-entity
+	    id="their-lefthand"
+	    position="-0.3 0.8 0"
+	    >
+	  </a-entity>
+	  <a-entity
+	    id="their-righthand"
+	    position="0.3 0.8 0"
+	    >
+	  </a-entity>
+	</a-entity>
+	<a-entity
+	  id="their-head"
+	  >
+	</a-entity>
+      </a-entity>
+      
+      <a-entity
+	id="local-rig"
+	>
+	<a-entity
+	  id="my-avatar"
+	  vrm-avatar="src: #avatar; height: 1.72;"
+	  vrm-mirror="target: #their-avatar"
+	  >
+	  <a-entity
+	    id="leftHand"
+	    hand-controls="hand: left"
+	    position="-0.3 0.8 0"
+	    >
+	  </a-entity>
+	  <a-entity
+	    id="rightHand"
+	    hand-controls="hand: right"
+	    position="0.3 0.8 0"
+	    >
+	  </a-entity>
+	</a-entity>
+	<a-camera>
+	</a-camera>
+      </a-entity>
+    </a-scene>
+  </body>
+</html>
